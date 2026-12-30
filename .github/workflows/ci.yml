@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      # TODO(PG001): pin actions to full commit SHAs once Dependabot is set up;
+      # PipeGuard's own first rule flags these tag pins, by design.
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Build CLI
+        run: dotnet build src/PipeGuard/PipeGuard.csproj --configuration Release
+
+      - name: Run tests
+        run: dotnet run --project tests/PipeGuard.Tests --configuration Release
+
+      - name: Smoke-test scanner on vulnerable dataset (findings expected)
+        run: |
+          set +e
+          dotnet run --project src/PipeGuard --configuration Release -- scan dataset/handbuilt/vulnerable
+          code=$?
+          set -e
+          if [ "$code" -ne 1 ]; then
+            echo "Expected exit code 1 (findings) on vulnerable dataset, got $code"
+            exit 1
+          fi
+
+      - name: Smoke-test scanner on fixed dataset (must be clean)
+        run: dotnet run --project src/PipeGuard --configuration Release -- scan dataset/handbuilt/fixed
