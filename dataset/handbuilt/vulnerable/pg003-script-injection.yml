@@ -1,0 +1,9 @@
+name: PG003 vulnerable - script injection
+on:
+  issues:
+    types: [opened]
+jobs:
+  greet:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Thanks for opening: ${{ github.event.issue.title }}"
