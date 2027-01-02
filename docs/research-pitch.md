@@ -29,4 +29,4 @@ A reproducible benchmark and open tool for pipeline-security detection, plus emp
 
 ## Status
 
-MVP in progress: rules PG001–PG003 implemented and tested; dataset collection and full evaluation planned over the following weeks (see `../PLAN.md`). No results are claimed until measured.
+MVP in progress: all ten rules (PG001–PG010) are implemented and tested, with one hand-built vulnerable/fixed pair per rule; the AI-generated set and the full evaluation are planned over the following weeks (see `../PLAN.md`). No results are claimed until measured.

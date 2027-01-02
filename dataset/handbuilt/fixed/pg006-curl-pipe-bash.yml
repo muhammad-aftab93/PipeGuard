@@ -1,0 +1,17 @@
+name: PG006 fixed - downloaded script verified before it runs
+on: push
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Install tool with checksum verification
+        run: |
+          curl -fsSLo install.sh https://example.com/install.sh
+          echo "<published-sha256>  install.sh" | sha256sum -c -
+          bash install.sh
+      - run: dotnet build

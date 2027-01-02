@@ -2,6 +2,8 @@ name: PG003 vulnerable - script injection
 on:
   issues:
     types: [opened]
+permissions:
+  contents: read
 jobs:
   greet:
     runs-on: ubuntu-latest

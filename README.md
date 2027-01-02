@@ -4,7 +4,7 @@
 
 PipeGuard is a small DevSecOps research tool plus benchmark dataset. It audits GitHub Actions workflows for known pipeline-security weaknesses and measures how those weaknesses appear in hand-written versus AI-generated configurations.
 
-> Status: early MVP (v0.1 in progress). Rules PG001–PG003 are implemented with tests; PG004–PG010 and the full benchmark are planned — see [PLAN.md](PLAN.md). No benchmark results are claimed yet.
+> Status: early MVP (v0.1 in progress). All ten rules (PG001–PG010) are implemented with tests, and the hand-built dataset has one vulnerable/fixed pair per rule. The AI-generated set and the full benchmark are still planned — see [PLAN.md](PLAN.md). No benchmark results are claimed yet.
 
 ## Why
 
@@ -21,13 +21,15 @@ Existing linters (zizmor, actionlint, poutine, CodeQL) already check workflows. 
 | PG001 | Third-party action not pinned to a full commit SHA | High | ✅ Implemented |
 | PG002 | `pull_request_target` referencing untrusted PR head code ("pwn request") | Critical | ✅ Implemented |
 | PG003 | Script injection: untrusted event data interpolated into `run:` | High | ✅ Implemented |
-| PG004 | Missing or excessive `permissions:` | — | Planned |
-| PG005 | Secret printed or passed unsafely in `run:` | — | Planned |
-| PG006 | `curl \| bash` remote script execution without checksum | — | Planned |
-| PG007 | `actions/checkout` with unnecessary `persist-credentials` | — | Planned |
-| PG008 | Broad OIDC `id-token: write` without restrictions | — | Planned |
-| PG009 | Self-hosted runner in a public-repository pattern | — | Planned |
-| PG010 | Unpinned container image (`:latest`) | — | Planned |
+| PG004 | Missing or excessive `permissions:` (`write-all`, workflow-level write scopes, no `permissions:` at all) | High / Medium | ✅ Implemented |
+| PG005 | Secret printed to the log or embedded in a URL in `run:` | High | ✅ Implemented |
+| PG006 | `curl \| bash` remote script execution without checksum | High | ✅ Implemented |
+| PG007 | `actions/checkout` without `persist-credentials: false` (unless the job pushes with git) | Medium | ✅ Implemented |
+| PG008 | Broad OIDC `id-token: write` (workflow level, or a job without `environment:`) | Medium | ✅ Implemented |
+| PG009 | Self-hosted runner in a workflow outside contributors can trigger (heuristic) | High | ✅ Implemented |
+| PG010 | Container image with a floating tag (`:latest` or no tag) | Medium | ✅ Implemented |
+
+Detection is line-based and heuristic; what each rule does and does not see is documented in [docs/methodology.md](docs/methodology.md#rule-scope-and-known-blind-spots).
 
 ## Usage
 
@@ -60,11 +62,11 @@ Exit codes: `0` no findings, `1` findings reported (CI can fail the job), `2` us
 dotnet run --project tests/PipeGuard.Tests
 ```
 
-Every rule has vulnerable/fixed snippet pairs; the runner exits non-zero on any failure. CI runs the same command on every push.
+Every rule has vulnerable/fixed snippet tests, plus a test that feeds hostile long lines to every rule to check scans stay fast on untrusted input; the runner exits non-zero on any failure. CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs the same command on every push and pull request, and also scans the hand-built dataset: the vulnerable set must report findings (exit 1) and the fixed set must be clean (exit 0).
 
 ## Dataset
 
-- `dataset/handbuilt/` — vulnerable/fixed workflow pairs with labels (`labels.json`), ground truth written before running the tool.
+- `dataset/handbuilt/` — vulnerable/fixed workflow pairs with labels (`labels.json`), ground truth written before running the tool. Currently 10 pairs, one per rule (PG001–PG010); each file isolates exactly one weakness.
 - `dataset/ai-generated/` — AI-generated workflow/code samples with the exact prompt, model, and date recorded per sample. Collection in progress; see [docs/methodology.md](docs/methodology.md).
 
 The dataset is preliminary and small by design; methodology and threats to validity are documented openly rather than hidden.
@@ -72,7 +74,7 @@ The dataset is preliminary and small by design; methodology and threats to valid
 ## Project layout
 
 ```text
-src/PipeGuard.Core/   rules engine (PG001–PG003), scanner, findings model
+src/PipeGuard.Core/   rules engine (PG001–PG010), workflow structure helpers, scanner, findings model
 src/PipeGuard/        command-line interface
 tests/                dependency-free test runner
 dataset/              labelled benchmark data

@@ -19,9 +19,12 @@ public sealed partial class UnpinnedActionRule : IRule
 
     /// <summary>
     /// Matches a "uses:" value, capturing the action reference.
+    /// The optional "- " prefix is written as (?:-\s*) so it never overlaps the
+    /// leading \s*; adjacent overlapping quantifiers backtrack quadratically on
+    /// long whitespace runs in untrusted files.
     /// </summary>
     /// <returns>The compiled regular expression for "uses:" lines.</returns>
-    [GeneratedRegex(@"^\s*-?\s*uses:\s*['""]?([^\s'""#]+)", RegexOptions.IgnoreCase)]
+    [GeneratedRegex(@"^\s*(?:-\s*)?uses:\s*['""]?([^\s'""#]+)", RegexOptions.IgnoreCase)]
     private static partial Regex UsesLineRegex();
 
     /// <summary>
@@ -43,7 +46,7 @@ public sealed partial class UnpinnedActionRule : IRule
             string reference = match.Groups[1].Value;
             if (IsLocalOrDockerReference(reference))
             {
-                continue; // Local actions and docker:// images are other rules' scope.
+                continue; // Local actions and docker:// images are other rules' scope (docker:// is PG010).
             }
 
             if (!IsPinnedToCommitSha(reference))

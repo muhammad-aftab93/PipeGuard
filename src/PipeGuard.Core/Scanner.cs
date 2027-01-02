@@ -19,8 +19,8 @@ public sealed class Scanner
     }
 
     /// <summary>
-    /// Creates a scanner with all rules implemented so far (PG001–PG003).
-    /// New rules are added here as the MVP grows toward the planned ten.
+    /// Creates a scanner with all ten MVP rules (PG001–PG010).
+    /// New rules are added here; IDs are never reused.
     /// </summary>
     /// <returns>A scanner ready for normal use.</returns>
     public static Scanner CreateDefault()
@@ -29,7 +29,14 @@ public sealed class Scanner
         {
             new UnpinnedActionRule(),
             new PullRequestTargetRule(),
-            new ScriptInjectionRule()
+            new ScriptInjectionRule(),
+            new PermissionsRule(),
+            new SecretExposureRule(),
+            new RemoteScriptExecutionRule(),
+            new CheckoutCredentialsRule(),
+            new BroadOidcRule(),
+            new SelfHostedRunnerRule(),
+            new UnpinnedContainerRule()
         });
     }
 

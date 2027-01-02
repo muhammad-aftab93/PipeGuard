@@ -42,9 +42,12 @@ public sealed partial class ScriptInjectionRule : IRule
 
     /// <summary>
     /// Matches a "run:" key, capturing whether it opens a block scalar ("|" or ">").
+    /// The optional "- " prefix is written as (?:-\s*) so it never overlaps the
+    /// leading \s*; adjacent overlapping quantifiers backtrack quadratically on
+    /// long whitespace runs in untrusted files.
     /// </summary>
     /// <returns>The compiled regular expression for "run:" lines.</returns>
-    [GeneratedRegex(@"^(\s*)-?\s*run:\s*([|>])?", RegexOptions.IgnoreCase)]
+    [GeneratedRegex(@"^(\s*)(?:-\s*)?run:\s*([|>])?", RegexOptions.IgnoreCase)]
     private static partial Regex RunLineRegex();
 
     /// <summary>

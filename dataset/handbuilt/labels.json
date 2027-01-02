@@ -1,1 +1,25 @@
-{"description":"Ground-truth labels for hand-built pairs, written before running PipeGuard. expectedRules lists rule IDs that must fire on the file; an empty list means the file must be clean.","files":[{"expectedRules":["PG001"],"path":"vulnerable/pg001-unpinned-action.yml"},{"expectedRules":[],"path":"fixed/pg001-unpinned-action.yml"},{"expectedRules":["PG002"],"path":"vulnerable/pg002-pwn-request.yml"},{"expectedRules":[],"path":"fixed/pg002-pwn-request.yml"},{"expectedRules":["PG003"],"path":"vulnerable/pg003-script-injection.yml"},{"expectedRules":[],"path":"fixed/pg003-script-injection.yml"}]}
+{
+  "description": "Ground-truth labels for hand-built pairs, written before running PipeGuard. expectedRules lists rule IDs that must fire on the file; an empty list means the file must be clean.",
+  "files": [
+    { "expectedRules": ["PG001"], "path": "vulnerable/pg001-unpinned-action.yml" },
+    { "expectedRules": [], "path": "fixed/pg001-unpinned-action.yml" },
+    { "expectedRules": ["PG002"], "path": "vulnerable/pg002-pwn-request.yml" },
+    { "expectedRules": [], "path": "fixed/pg002-pwn-request.yml" },
+    { "expectedRules": ["PG003"], "path": "vulnerable/pg003-script-injection.yml" },
+    { "expectedRules": [], "path": "fixed/pg003-script-injection.yml" },
+    { "expectedRules": ["PG004"], "path": "vulnerable/pg004-excessive-permissions.yml" },
+    { "expectedRules": [], "path": "fixed/pg004-excessive-permissions.yml" },
+    { "expectedRules": ["PG005"], "path": "vulnerable/pg005-secret-exposure.yml" },
+    { "expectedRules": [], "path": "fixed/pg005-secret-exposure.yml" },
+    { "expectedRules": ["PG006"], "path": "vulnerable/pg006-curl-pipe-bash.yml" },
+    { "expectedRules": [], "path": "fixed/pg006-curl-pipe-bash.yml" },
+    { "expectedRules": ["PG007"], "path": "vulnerable/pg007-persist-credentials.yml" },
+    { "expectedRules": [], "path": "fixed/pg007-persist-credentials.yml" },
+    { "expectedRules": ["PG008"], "path": "vulnerable/pg008-broad-oidc.yml" },
+    { "expectedRules": [], "path": "fixed/pg008-broad-oidc.yml" },
+    { "expectedRules": ["PG009"], "path": "vulnerable/pg009-self-hosted-runner.yml" },
+    { "expectedRules": [], "path": "fixed/pg009-self-hosted-runner.yml" },
+    { "expectedRules": ["PG010"], "path": "vulnerable/pg010-unpinned-container.yml" },
+    { "expectedRules": [], "path": "fixed/pg010-unpinned-container.yml" }
+  ]
+}

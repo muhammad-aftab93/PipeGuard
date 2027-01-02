@@ -1,0 +1,13 @@
+name: PG006 vulnerable - remote script piped into a shell
+on: push
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - run: curl -fsSL https://example.com/install.sh | bash
+      - run: dotnet build

@@ -4,6 +4,8 @@ Chosen by Muhammad 2026-12-29. Purpose: publication substitute / research eviden
 
 Progress 2026-12-30: public GitHub repo created; README + research pitch drafted; rules PG001–PG003 implemented with tests; first hand-built dataset pairs (PG001–PG003) and AI prompt set added; Copilot instructions require a comment on every method.
 
+Progress 2027-01-02: rules PG004–PG010 implemented with tests, so all ten MVP rules exist; a shared indentation-based structure helper (jobs, steps, `run:` scripts) added to the core library; hand-built dataset now has one vulnerable/fixed pair per rule (10 of the planned 30), with labels written before running the tool; CI workflow runs the tests and scans the dataset. No benchmark numbers yet.
+
 ## One-sentence research pitch
 How often do AI assistants generate insecure CI/CD configurations and application code, and can a lightweight static auditor detect and explain those weaknesses with low false positives?
 
@@ -75,7 +77,7 @@ pipeguard/
 
 ## Definition of done (MVP)
 - [ ] `pipeguard scan` works on a sample repo and produces a readable report.
-- [ ] 10 rules, each with a passing vulnerable/fixed test pair.
+- [x] 10 rules, each with a passing vulnerable/fixed test pair.
 - [ ] Dataset published with labels and methodology.
 - [ ] Results table with real measured numbers (no invented metrics).
 - [ ] README a professor can understand in 3 minutes: problem → method → results → future PhD directions.
