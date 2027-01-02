@@ -1,0 +1,14 @@
+name: PG006 fixed - tools installed from a package manager at a pinned version
+on: push
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - run: sudo apt-get install -y example-tool=1.2.3
+  windows:
+    runs-on: windows-latest
+    steps:
+      - shell: pwsh
+        run: dotnet tool install --global example-tool --version 1.2.3

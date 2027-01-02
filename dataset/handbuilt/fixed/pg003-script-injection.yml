@@ -10,4 +10,4 @@ jobs:
     steps:
       - env:
           ISSUE_TITLE: ${{ github.event.issue.title }}
-        run: echo "Thanks for opening: $ISSUE_TITLE"
+        run: 'echo "Thanks for opening: $ISSUE_TITLE"'

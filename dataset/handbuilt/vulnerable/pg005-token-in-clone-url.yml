@@ -1,0 +1,9 @@
+name: PG005 vulnerable - token embedded in a git remote URL
+on: push
+permissions:
+  contents: read
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - run: git clone https://ci-bot:${{ secrets.MIRROR_TOKEN }}@example.com/org/repo.git mirror

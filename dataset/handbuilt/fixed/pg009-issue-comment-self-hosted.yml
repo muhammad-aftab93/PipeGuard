@@ -1,0 +1,14 @@
+name: PG009 fixed - issue comment automation on a GitHub-hosted runner
+on:
+  issue_comment:
+    types: [created]
+permissions:
+  contents: read
+jobs:
+  chatops:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - run: ./scripts/handle-command.sh

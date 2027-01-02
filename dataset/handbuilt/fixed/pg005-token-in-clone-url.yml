@@ -1,0 +1,12 @@
+name: PG005 fixed - token sent in a header from the environment
+on: push
+permissions:
+  contents: read
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          MIRROR_TOKEN: ${{ secrets.MIRROR_TOKEN }}
+        run: |
+          git -c "http.extraHeader=Authorization: Bearer $MIRROR_TOKEN" clone https://example.com/org/repo.git mirror

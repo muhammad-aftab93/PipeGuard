@@ -1,0 +1,7 @@
+name: PG001 fixed - reusable workflow pinned to a full commit SHA
+on: push
+permissions:
+  contents: read
+jobs:
+  build:
+    uses: example-org/shared-workflows/.github/workflows/build.yml@0123456789abcdef0123456789abcdef01234567 # v1.0.0

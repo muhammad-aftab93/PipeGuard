@@ -8,4 +8,4 @@ jobs:
   greet:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "Thanks for opening: ${{ github.event.issue.title }}"
+      - run: 'echo "Thanks for opening: ${{ github.event.issue.title }}"'

@@ -1,0 +1,7 @@
+name: PG001 vulnerable - reusable workflow pinned to a tag
+on: push
+permissions:
+  contents: read
+jobs:
+  build:
+    uses: example-org/shared-workflows/.github/workflows/build.yml@v1

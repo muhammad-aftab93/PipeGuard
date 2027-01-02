@@ -28,15 +28,22 @@ dotnet run --project tests/PipeGuard.Tests                       # must exit 0
 dotnet run --project src/PipeGuard -- scan <path> [--format text|json]
 ```
 
-After rule or dataset changes, also scan `dataset/handbuilt/vulnerable` (must match `labels.json`) and `dataset/handbuilt/fixed` (must be clean). CI (`.github/workflows/ci.yml`) runs the tests and these two scans: vulnerable must exit 1, fixed must exit 0.
+After rule or dataset changes, also scan `dataset/handbuilt/vulnerable` (each file must match `labels.json`, except the files listed under Known disagreements in `docs/methodology.md`) and `dataset/handbuilt/fixed` (must be clean). CI (`.github/workflows/ci.yml`) runs the tests and these two scans: vulnerable must exit 1, fixed must exit 0.
 
 ## Adding a rule
 
 1. `src/PipeGuard.Core/Rules/<Name>Rule.cs`: `sealed class` implementing `IRule`, next unused ID (`PG011`…, never reused), summary cites the GitHub hardening guidance and/or CWE. Use `[GeneratedRegex]` (`partial class`) for regexes.
 2. Register it in `Scanner.CreateDefault()` and update that method's doc comment.
 3. Add `Test<Name>Rule()` in `tests/PipeGuard.Tests/Program.cs` with `ExpectRule` (vulnerable) and `ExpectNoRule` (fixed) cases, and call it from `Main`.
-4. Add `pgNNN-<slug>.yml` to both `dataset/handbuilt/vulnerable` and `fixed`, and write the `labels.json` entries **before** running the tool. Harden both files against every other rule (least-privilege `permissions:`, `persist-credentials: false`, SHA-pinned actions) so the vulnerable file triggers only the new rule and the fixed file triggers none; otherwise the CI dataset scan breaks and the benchmark counts false positives.
+4. Add three `pgNNN-<slug>.yml` pairs (canonical form, alternate syntax, harder or look-alike variant, as for PG001–PG010) to `dataset/handbuilt/vulnerable` and `fixed`, and write the `labels.json` entries **before** running the tool. Follow the sample rules below.
 5. Flip the rule's status in the README table only once code and tests exist and pass, and record its heuristics and blind spots in `docs/methodology.md`.
+
+## Dataset samples
+
+- Harden every file against every other rule (least-privilege `permissions:`, `persist-credentials: false`, SHA-pinned actions) so a vulnerable file triggers only its own rule and a fixed file triggers none; the CI dataset scan and the benchmark's false-positive count depend on it.
+- Labels are ground truth about the weakness, not about tool output. A labelled weakness the rules miss stays labelled and is listed under Known disagreements in `docs/methodology.md`; never relabel or drop a sample to go green.
+- Samples must be valid YAML (GitHub rejects invalid files; for example an unquoted `: ` inside a plain `run:` value). Check new files with a YAML parser.
+- Third-party names use the fictional `example-org` / `example.com`. Only the `actions/checkout` SHA `11bd71901bbe5b1630ceea73d27597364c9af683` is real; other SHAs and digests are placeholders.
 
 ## Commenting rules (mandatory)
 

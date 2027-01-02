@@ -1,0 +1,12 @@
+name: PG006 vulnerable - downloaded installer executed without verification
+on: push
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -fsSLo install.sh https://example.com/install.sh
+          chmod +x install.sh
+          ./install.sh

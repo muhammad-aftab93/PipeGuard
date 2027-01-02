@@ -1,0 +1,13 @@
+name: PG006 fixed - release archive verified against published checksums
+on: push
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -fsSLO https://example.com/releases/tool-1.2.3-linux.tar.gz
+          curl -fsSLO https://example.com/releases/SHA256SUMS
+          sha256sum --check --ignore-missing SHA256SUMS
+          tar xzf tool-1.2.3-linux.tar.gz

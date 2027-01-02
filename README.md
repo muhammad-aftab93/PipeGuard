@@ -4,7 +4,7 @@
 
 PipeGuard is a small DevSecOps research tool plus benchmark dataset. It audits GitHub Actions workflows for known pipeline-security weaknesses and measures how those weaknesses appear in hand-written versus AI-generated configurations.
 
-> Status: early MVP (v0.1 in progress). All ten rules (PG001–PG010) are implemented with tests, and the hand-built dataset has one vulnerable/fixed pair per rule. The AI-generated set and the full benchmark are still planned — see [PLAN.md](PLAN.md). No benchmark results are claimed yet.
+> Status: early MVP (v0.1 in progress). All ten rules (PG001–PG010) are implemented with tests, and the hand-built dataset has three vulnerable/fixed pairs per rule (30 pairs, 60 files). The AI-generated set and the full benchmark are still planned — see [PLAN.md](PLAN.md). No benchmark results are claimed yet.
 
 ## Why
 
@@ -66,7 +66,7 @@ Every rule has vulnerable/fixed snippet tests, plus a test that feeds hostile lo
 
 ## Dataset
 
-- `dataset/handbuilt/` — vulnerable/fixed workflow pairs with labels (`labels.json`), ground truth written before running the tool. Currently 10 pairs, one per rule (PG001–PG010); each file isolates exactly one weakness.
+- `dataset/handbuilt/` — vulnerable/fixed workflow pairs with labels (`labels.json`), ground truth written before running the tool. Currently 30 pairs (60 files), three per rule (PG001–PG010); each file isolates exactly one weakness, and three vulnerable files are labelled cases the current rules are known to miss (see [Known disagreements](docs/methodology.md#known-disagreements-between-labels-and-tool)).
 - `dataset/ai-generated/` — AI-generated workflow/code samples with the exact prompt, model, and date recorded per sample. Collection in progress; see [docs/methodology.md](docs/methodology.md).
 
 The dataset is preliminary and small by design; methodology and threats to validity are documented openly rather than hidden.
@@ -84,7 +84,7 @@ PLAN.md               full MVP plan and roadmap
 
 ## Roadmap
 
-See [PLAN.md](PLAN.md): ten rules, 30 vulnerable/fixed pairs, 25–30 labelled AI-generated samples, precision/recall/F1 results, then Azure DevOps support in v0.2.
+See [PLAN.md](PLAN.md). Ten rules and 30 hand-built vulnerable/fixed pairs are in place; next are 25–30 labelled AI-generated samples, precision/recall/F1 results, then Azure DevOps support in v0.2.
 
 ## Author
 

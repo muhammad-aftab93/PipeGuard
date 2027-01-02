@@ -1,0 +1,15 @@
+name: PG007 vulnerable - explicit persisted credentials and a workspace upload
+on: push
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: true
+      - run: dotnet publish -o out
+      - uses: example-org/upload-action@0123456789abcdef0123456789abcdef01234567 # v1.0.0
+        with:
+          path: .

@@ -1,0 +1,15 @@
+name: PG003 fixed - comment body passed through the environment
+on:
+  issue_comment:
+    types: [created]
+permissions:
+  contents: read
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          COMMENT_BODY: ${{ github.event.comment.body }}
+        run: |
+          echo "New comment:"
+          echo "$COMMENT_BODY" >> comments.txt

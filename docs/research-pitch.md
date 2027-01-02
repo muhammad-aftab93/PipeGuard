@@ -19,7 +19,7 @@ My Tampere University master's thesis, *Security Automation in DevOps: Detection
 ## Method (current MVP)
 
 - Ten weakness classes grounded in GitHub's security-hardening guidance and CWE entries, implemented as independent, tested rules.
-- Hand-built dataset of vulnerable/fixed workflow pairs with ground-truth labels written before tool execution.
+- Hand-built dataset of 30 vulnerable/fixed workflow pairs (three per rule) with ground-truth labels written before tool execution.
 - AI-generated dataset with recorded prompt, model, and date per sample; manual labelling against the same weakness classes.
 - Metrics per rule: precision, recall, F1, false-positive analysis, scan time. Limitations (small, self-labelled dataset) documented in `docs/methodology.md`.
 
@@ -29,4 +29,4 @@ A reproducible benchmark and open tool for pipeline-security detection, plus emp
 
 ## Status
 
-MVP in progress: all ten rules (PG001–PG010) are implemented and tested, with one hand-built vulnerable/fixed pair per rule; the AI-generated set and the full evaluation are planned over the following weeks (see `../PLAN.md`). No results are claimed until measured.
+MVP in progress: all ten rules (PG001–PG010) are implemented and tested, with three hand-built vulnerable/fixed pairs per rule; the AI-generated set and the full evaluation are planned over the following weeks (see `../PLAN.md`). No results are claimed until measured.
